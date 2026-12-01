@@ -94,7 +94,8 @@ function M.setup()
     clangd = {
       cmd = {
         'clangd',
-        '--fallback-style={BasedOnStyle: LLVM, ColumnLimit: 0}',
+        -- Only predefined names work here; real formatting is conform's clang_format
+        '--fallback-style=LLVM',
       },
     },
     pyright = {},

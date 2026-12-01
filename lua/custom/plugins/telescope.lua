@@ -38,13 +38,7 @@ return {
     { '<leader><leader>', builtin 'buffers', desc = '[ ] Find existing buffers' },
     { '<leader>/', builtin 'current_buffer_fuzzy_find', desc = '[/] Fuzzily search in current buffer' },
     { '<leader>s/', builtin('live_grep', { grep_open_files = true, prompt_title = 'Live Grep in Open Files' }), desc = '[S]earch [/] in Open Files' },
-    {
-      '<leader>sn',
-      function()
-        require('telescope.builtin').find_files { cwd = vim.fn.stdpath 'config' }
-      end,
-      desc = '[S]earch [N]eovim files',
-    },
+    { '<leader>sn', builtin('find_files', { cwd = vim.fn.stdpath 'config' }), desc = '[S]earch [N]eovim files' },
   },
   opts = {
     defaults = {

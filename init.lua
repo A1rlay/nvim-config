@@ -21,7 +21,6 @@ vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
   { import = 'custom.plugins' },
-  require 'custom.themes',
 }, {
   install = { colorscheme = { 'monokai-pro' } },
   change_detection = { notify = false },

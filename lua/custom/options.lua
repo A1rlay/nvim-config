@@ -43,6 +43,3 @@ vim.o.inccommand = 'split' -- live preview of :s
 vim.o.cursorline = false
 vim.o.scrolloff = 10
 vim.o.confirm = true -- ask to save instead of failing on :q with unsaved changes
-
--- Reload files changed outside Neovim (e.g. edited by opencode)
-vim.o.autoread = true
