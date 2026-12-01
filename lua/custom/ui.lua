@@ -1,2 +1,2 @@
-vim.opt.fillchars:append { eob = ' ' }
+-- Classic vim look: `~` on empty lines (default fillchars eob)
 require 'custom.ui_transparent'
