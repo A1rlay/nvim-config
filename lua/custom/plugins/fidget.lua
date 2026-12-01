@@ -1,7 +1,7 @@
 return {
   'j-hui/fidget.nvim',
   event = 'LspAttach',
-  -- Transparent backgrounds are handled in custom/ui_transparent.lua
+  -- Transparent backgrounds are handled in custom/ui.lua
   opts = {
     notification = {
       window = {

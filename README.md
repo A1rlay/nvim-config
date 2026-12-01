@@ -1,6 +1,6 @@
 # 🌌 Neovim Config by a1rlay
 
-Mi configuración personal de **Neovim** (0.11+), nacida de [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) y reorganizada en módulos con **lazy.nvim**.
+Mi configuración personal de **Neovim** (0.12+), nacida de [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) y reorganizada en módulos con **lazy.nvim**.
 Pensada para desarrollo **Fullstack (TypeScript)**, Python y C/C++.
 
 ---
@@ -9,14 +9,15 @@ Pensada para desarrollo **Fullstack (TypeScript)**, Python y C/C++.
 
 - ⚡ **lazy.nvim** con carga diferida (la mayoría de plugins cargan al abrir un archivo o usar su atajo)
 - 🎨 Tema **Monokai Pro** con fondo transparente, a juego con WezTerm, `ls` (vivid) y el prompt
-- ⌨️ **Lualine** como statusline global
+- ⌨️ Statusline escrita a mano, estilo vim clásico
 - 📁 **Neo-tree** como explorador de archivos
 - 📌 **Harpoon 2** para saltar entre archivos de trabajo
+- 🌳 **nvim-treesitter** (rama `main`) para resaltado e indentación
 - 🔍 **Telescope** (+ fzf-native) para buscar archivos, texto, símbolos y ayuda
 - ✍️ **blink.cmp** + LuaSnip para autocompletado
 - 🧹 **conform.nvim** para formatear al guardar
-  - C/C++ → clang-format
-  - TS/JS → prettierd / prettier (usa el prettier y `.prettierrc` del proyecto)
+  - C/C++ → clang-format (usa el `.clang-format` del proyecto; si no hay, LLVM)
+  - TS/JS → prettierd / prettier, solo en proyectos que configuran prettier
   - Lua → stylua
 - ⚙️ **Mason** instala LSPs y formatters automáticamente
 - 🛠️ LSPs: TypeScript (typescript-tools), Lua, Python (pyright), C/C++ (clangd)
@@ -34,7 +35,7 @@ git clone https://github.com/A1rlay/nvim-config ~/.config/nvim
 nvim
 ```
 
-`install.sh` instala las dependencias (ripgrep, fd, make, gcc, node, la fuente) y detecta que la config ya está clonada.
+`install.sh` (Arch, usa pacman) instala las dependencias (ripgrep, fd, make, gcc, tree-sitter-cli, node, la fuente) y detecta que la config ya está clonada.
 En una máquina nueva también puedes correrlo directamente y él clona el repo (respaldando cualquier config previa).
 
 En el primer arranque, Lazy instala los plugins y Mason los LSPs y formatters.
@@ -47,10 +48,9 @@ En el primer arranque, Lazy instala los plugins y Mason los LSPs y formatters.
 init.lua                  líder, módulos base y lazy.nvim
 lua/custom/
   options.lua keymaps.lua autocmds.lua
-  ui.lua ui_transparent.lua   transparencia y colores Monokai Pro
+  ui.lua                      transparencia y colores Monokai Pro
   lsp.lua                     atajos LSP, diagnósticos y servidores
-  themes.lua                  temas (solo Monokai Pro activo)
-  plugins/                    un archivo por plugin o grupo de plugins
+  plugins/                    un archivo por plugin o grupo de plugins (tema en colorscheme.lua)
 ```
 
 ---
