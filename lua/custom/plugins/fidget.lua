@@ -7,7 +7,7 @@ return {
       window = {
         winblend = 0,
         normal_hl = 'NormalFloat',
-        border = 'rounded',
+        border = 'single', -- square corners
         zindex = 45,
       },
     },
