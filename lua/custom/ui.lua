@@ -1,6 +1,7 @@
 -- Transparency and Monokai Pro colour tweaks, reapplied after every colorscheme load
-vim.o.winblend = 0 -- solid floating windows
-vim.o.pumblend = 0 -- solid completion menu
+vim.opt.fillchars:append { eob = ' ' }
+vim.o.winblend = 10
+vim.o.pumblend = 10
 
 -- Monokai Pro greys (same palette as wezterm, vivid, p10k and the Claude theme)
 local pro = {
@@ -46,12 +47,8 @@ local function apply_transparency()
   hl(0, 'LineNrBelow', { fg = pro.dimmed4 })
   hl(0, 'CursorLineNr', { fg = pro.fg, bold = true })
 
-  -- Classic vim look: dim `~` on empty lines, plain statusline (see custom/options.lua)
-  hl(0, 'EndOfBuffer', { fg = pro.dimmed4 })
-  hl(0, 'StatusLine', { fg = pro.fg, bg = '#333333' })
-  hl(0, 'StatusLineNC', { fg = pro.dimmed3, bg = '#333333' })
-
   hl(0, 'PmenuSel', { bg = pro.dimmed5 })
+  hl(0, 'CursorLine', { bg = pro.dimmed5 })
   hl(0, 'NeoTreeCursorLine', { bg = pro.dimmed5 })
 end
 
