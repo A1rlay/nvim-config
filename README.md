@@ -9,7 +9,7 @@ Pensada para desarrollo **Fullstack (TypeScript)**, Python y C/C++.
 
 - ⚡ **lazy.nvim** con carga diferida (la mayoría de plugins cargan al abrir un archivo o usar su atajo)
 - 🎨 Tema **Monokai Pro** con fondo transparente, a juego con WezTerm, `ls` (vivid) y el prompt
-- ⌨️ Statusline escrita a mano, estilo vim clásico
+- ⌨️ **Lualine** como statusline global (la rama `retro` tiene el look de vim clásico con statusline escrita a mano)
 - 📁 **Neo-tree** como explorador de archivos
 - 📌 **Harpoon 2** para saltar entre archivos de trabajo
 - 🌳 **nvim-treesitter** (rama `main`) para resaltado e indentación
