@@ -25,13 +25,17 @@ local ensure_installed = {
 -- Ruby's indent rules depend on vim's regex highlighting, so it keeps both
 local regex_highlighting = { ruby = true }
 
+-- Treesitter indent returns column 0 inside blocks for these on Neovim 0.13
+-- (e.g. after `if (x) {`); Neovim's own indent scripts handle them fine
+local builtin_indent = { javascript = true, typescript = true, tsx = true, python = true }
+
 local function enable(buf, lang)
   if not vim.api.nvim_buf_is_valid(buf) or not pcall(vim.treesitter.start, buf, lang) then
     return
   end
   if regex_highlighting[lang] then
     vim.bo[buf].syntax = 'on'
-  else
+  elseif not builtin_indent[lang] then
     vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
   end
 end
