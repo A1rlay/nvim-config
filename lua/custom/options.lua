@@ -4,6 +4,7 @@ vim.o.number = true
 vim.o.relativenumber = true
 vim.o.mouse = 'a'
 vim.o.showmode = false -- shown by lualine
+vim.o.ruler = false -- lualine shows the position; without it the start screen had one in the corner
 
 -- Sync with the OS clipboard; scheduled because it can slow down startup
 vim.schedule(function()

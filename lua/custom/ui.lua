@@ -9,6 +9,7 @@ local pro = {
   dimmed3 = '#727072',
   dimmed4 = '#5b595c',
   dimmed5 = '#403e41',
+  line = '#29282b', -- current line: just above the terminal's near-black
 }
 
 -- Groups monokai-pro keeps solid even with `transparent_background = true`
@@ -48,7 +49,7 @@ local function apply_transparency()
   hl(0, 'CursorLineNr', { fg = pro.fg, bold = true })
 
   hl(0, 'PmenuSel', { bg = pro.dimmed5 })
-  hl(0, 'CursorLine', { bg = pro.dimmed5 })
+  hl(0, 'CursorLine', { bg = pro.line })
   hl(0, 'NeoTreeCursorLine', { bg = pro.dimmed5 })
 end
 
