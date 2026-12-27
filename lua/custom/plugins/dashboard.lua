@@ -158,16 +158,18 @@ return {
       enabled = true,
       width = WIDE,
       sections = {
-        -- Too small a window: only the line and the buttons
+        -- Too small a window: only the line and the buttons.
+        -- Measure this window, not the whole screen: the file tree takes part of it.
         function(self)
+          local size = self:size()
           self.opts.width = TINY
           for _, width in ipairs { WIDE, NARROW, SMALL } do
-            if vim.o.columns >= width + 2 then
+            if size.width >= width + 2 then
               self.opts.width = width
               break
             end
           end
-          if vim.o.lines >= 32 and self.opts.width >= NARROW then
+          if size.height >= 31 and self.opts.width >= NARROW then
             return { text = shrimp(), align = 'center', padding = 1 }
           end
         end,

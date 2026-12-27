@@ -22,7 +22,8 @@ return {
       priority = 1000,
       ---@module 'snacks'
       ---@type snacks.Config
-      opts = { input = {}, picker = {}, terminal = {} },
+      -- image: shows pictures in WezTerm; everything except PNG needs ImageMagick (`magick`)
+      opts = { input = {}, picker = {}, terminal = {}, image = {} },
     },
   },
   keys = {
