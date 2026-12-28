@@ -1,4 +1,4 @@
-local opencode_cmd = 'opencode --port'
+local opencode_cmd = 'opencode' -- since v2 the plugin finds its server by itself; `--port` is gone
 
 ---@type snacks.terminal.Opts
 local terminal_opts = {
@@ -23,7 +23,7 @@ return {
       ---@module 'snacks'
       ---@type snacks.Config
       -- image: shows pictures in WezTerm; everything except PNG needs ImageMagick (`magick`)
-      opts = { input = {}, picker = {}, terminal = {}, image = { wo = { cursorline = false } } },
+      opts = { input = {}, picker = {}, terminal = {}, image = { wo = { cursorline = false } }, indent = { animate = { enabled = false } } },
     },
   },
   keys = {
@@ -33,7 +33,7 @@ return {
         require('opencode').ask '@this: '
       end,
       mode = { 'n', 'x' },
-      desc = '[O]pencode: [A]sk',
+      desc = 'Opencode: ask',
     },
     {
       '<leader>ox',
@@ -41,7 +41,7 @@ return {
         require('opencode').select()
       end,
       mode = { 'n', 'x' },
-      desc = '[O]pencode: e[X]ecute action',
+      desc = 'Opencode: run action',
     },
     -- Normal mode only: a <leader> mapping in terminal mode would delay every space typed in a terminal
     { '<leader>`', toggle, desc = 'Toggle opencode' },

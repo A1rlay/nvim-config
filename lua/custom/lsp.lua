@@ -12,15 +12,15 @@ local function on_attach(event)
     vim.keymap.set(mode or 'n', keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
   end
 
-  map('grn', vim.lsp.buf.rename, '[R]e[n]ame')
-  map('gra', vim.lsp.buf.code_action, '[G]oto Code [A]ction', { 'n', 'x' })
-  map('grr', telescope 'lsp_references', '[G]oto [R]eferences')
-  map('gri', telescope 'lsp_implementations', '[G]oto [I]mplementation')
-  map('grd', telescope 'lsp_definitions', '[G]oto [D]efinition')
-  map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
-  map('grt', telescope 'lsp_type_definitions', '[G]oto [T]ype Definition')
-  map('gO', telescope 'lsp_document_symbols', 'Open Document Symbols')
-  map('gW', telescope 'lsp_dynamic_workspace_symbols', 'Open Workspace Symbols')
+  map('grn', vim.lsp.buf.rename, 'Rename')
+  map('gra', vim.lsp.buf.code_action, 'Go to code action', { 'n', 'x' })
+  map('grr', telescope 'lsp_references', 'Go to references')
+  map('gri', telescope 'lsp_implementations', 'Go to implementation')
+  map('grd', telescope 'lsp_definitions', 'Go to definition')
+  map('grD', vim.lsp.buf.declaration, 'Go to declaration')
+  map('grt', telescope 'lsp_type_definitions', 'Go to type definition')
+  map('gO', telescope 'lsp_document_symbols', 'Symbols in this file')
+  map('gW', telescope 'lsp_dynamic_workspace_symbols', 'Symbols in the project')
 
   -- Opens the split only when there is exactly one definition; several open a picker, none just notifies
   map('gd', telescope('lsp_definitions', { jump_type = 'vsplit' }), 'Go to definition (vertical split)')
@@ -59,7 +59,7 @@ local function on_attach(event)
   if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
     map('<leader>th', function()
       vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
-    end, '[T]oggle Inlay [H]ints')
+    end, 'Toggle inlay hints')
   end
 end
 
@@ -74,6 +74,13 @@ function M.setup()
     callback = on_attach,
   })
 
+  -- Function info (K) and signatures get the same thin edge as every other popup
+  local open_preview = vim.lsp.util.open_floating_preview
+  vim.lsp.util.open_floating_preview = function(contents, syntax, opts, ...)
+    opts = vim.tbl_extend('keep', opts or {}, { border = 'rounded' })
+    return open_preview(contents, syntax, opts, ...)
+  end
+
   vim.diagnostic.config {
     severity_sort = true,
     float = { border = 'rounded', source = 'if_many' },
@@ -86,7 +93,7 @@ function M.setup()
         [vim.diagnostic.severity.HINT] = '󰌶 ',
       },
     } or {},
-    virtual_text = { source = 'if_many', spacing = 2 },
+    virtual_text = { source = 'if_many', spacing = 2, prefix = '' },
   }
 
   -- Per-server overrides, deep-merged over nvim-lspconfig's defaults (see `:help lspconfig-all`)

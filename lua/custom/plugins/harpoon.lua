@@ -33,7 +33,7 @@ local keys = {
   {
     '<C-e>',
     function()
-      require('harpoon').ui:toggle_quick_menu(list())
+      require('harpoon').ui:toggle_quick_menu(list(), { border = 'rounded', title = ' Harpoon ' })
     end,
     desc = 'Harpoon: quick menu',
   },
@@ -42,7 +42,7 @@ local keys = {
     function()
       toggle_telescope(list())
     end,
-    desc = '[S]earch Harpoon [L]ist',
+    desc = 'Search Harpoon list',
   },
   {
     '<C-p>',

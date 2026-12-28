@@ -19,7 +19,8 @@ return {
     keymap = { preset = 'default' },
     appearance = { nerd_font_variant = 'mono' },
     completion = {
-      documentation = { auto_show = false, auto_show_delay_ms = 500 },
+      menu = { border = 'rounded' },
+      documentation = { auto_show = false, auto_show_delay_ms = 500, window = { border = 'rounded' } },
     },
     sources = {
       default = { 'lsp', 'path', 'snippets', 'lazydev' },
@@ -30,6 +31,6 @@ return {
     snippets = { preset = 'luasnip' },
     -- Prebuilt Rust matcher (faster, typo-tolerant); falls back to Lua with a warning if unavailable
     fuzzy = { implementation = 'prefer_rust_with_warning' },
-    signature = { enabled = true },
+    signature = { enabled = true, window = { border = 'rounded' } },
   },
 }

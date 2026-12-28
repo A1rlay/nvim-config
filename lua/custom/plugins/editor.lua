@@ -10,11 +10,11 @@ return {
     event = { 'BufReadPre', 'BufNewFile' },
     opts = {
       signs = {
-        add = { text = '+' },
-        change = { text = '~' },
-        delete = { text = '_' },
-        topdelete = { text = '‾' },
-        changedelete = { text = '~' },
+        add = { text = '▎' },
+        change = { text = '▎' },
+        delete = { text = '▁' },
+        topdelete = { text = '▔' },
+        changedelete = { text = '▎' },
       },
     },
   },
@@ -24,11 +24,25 @@ return {
     event = 'VeryLazy',
     opts = {
       delay = 0,
-      icons = { mappings = vim.g.have_nerd_font },
+      win = { border = 'rounded', title = false },
+      icons = { mappings = vim.g.have_nerd_font, separator = '', group = '' },
+      replace = {
+        desc = {
+          { '<Plug>%(?(.*)%)?', '%1' },
+          { '^%+', '' },
+          { '<[cC]md>', '' },
+          { '<[cC][rR]>', '' },
+          { '<[sS]ilent>', '' },
+          { '^lua%s+', '' },
+          { '^call%s+', '' },
+          { '^:%s*', '' },
+          { '^', ' ' }, -- room after the icon, which is two cells wide
+        },
+      },
       spec = {
-        { '<leader>s', group = '[S]earch' },
-        { '<leader>t', group = '[T]oggle' },
-        { '<leader>o', group = '[O]pencode', mode = { 'n', 'x' } },
+        { '<leader>s', group = 'Search' },
+        { '<leader>t', group = 'Toggle' },
+        { '<leader>o', group = 'Opencode', mode = { 'n', 'x' } },
       },
     },
   },

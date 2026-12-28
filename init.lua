@@ -23,6 +23,7 @@ require('lazy').setup({
   { import = 'custom.plugins' },
 }, {
   install = { colorscheme = { 'monokai-pro' } },
+  ui = { border = 'rounded' },
   change_detection = { notify = false },
   performance = {
     rtp = {

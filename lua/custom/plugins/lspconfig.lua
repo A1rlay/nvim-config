@@ -15,7 +15,7 @@ return {
     cmd = { 'Mason', 'LspInfo' },
     dependencies = {
       -- Mason must be set up before its dependents
-      { 'mason-org/mason.nvim', opts = {} },
+      { 'mason-org/mason.nvim', opts = { ui = { border = 'rounded' } } },
       'mason-org/mason-lspconfig.nvim',
       'WhoIsSethDaniel/mason-tool-installer.nvim',
       'saghen/blink.cmp',
