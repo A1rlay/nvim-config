@@ -23,7 +23,7 @@ return {
       ---@module 'snacks'
       ---@type snacks.Config
       -- image: shows pictures in WezTerm; everything except PNG needs ImageMagick (`magick`)
-      opts = { input = {}, picker = {}, terminal = {}, image = {} },
+      opts = { input = {}, picker = {}, terminal = {}, image = { wo = { cursorline = false } } },
     },
   },
   keys = {

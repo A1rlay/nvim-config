@@ -11,6 +11,19 @@ local function set_preview_highlights()
   vim.api.nvim_set_hl(0, 'TelescopePreviewMatch', preview_hl)
 end
 
+-- Telescope only previews text; pictures go to the snacks viewer (see images.lua)
+local function preview(path, buf, opts)
+  local image = require('snacks').image
+  path = vim.fn.fnamemodify(vim.fs.normalize(path), ':p')
+  if not (image.supports_file(path) and image.supports_terminal()) then
+    return require('telescope.previewers').buffer_previewer_maker(path, buf, opts)
+  end
+  if not vim.b[buf].custom_image then -- Telescope keeps the buffer when you come back to a file
+    vim.b[buf].custom_image = true
+    image.buf.attach(buf, { src = path })
+  end
+end
+
 return {
   'nvim-telescope/telescope.nvim',
   cmd = 'Telescope',
@@ -50,6 +63,7 @@ return {
       },
       winblend = 0,
       border = true,
+      buffer_previewer_maker = preview,
     },
   },
   config = function(_, opts)
