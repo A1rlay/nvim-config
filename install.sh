@@ -11,7 +11,7 @@ echo "🚀 Instalando dependencias..."
 # tree-sitter-cli: nvim-treesitter (rama main) lo usa para compilar los parsers
 # nodejs/npm: Mason los necesita para pyright, typescript-language-server y prettierd
 # ttf-iosevka-nerd: la fuente (en WSL la que cuenta es la instalada en Windows)
-sudo pacman -S --needed neovim git curl unzip ripgrep fd make gcc tree-sitter-cli nodejs npm ttf-iosevka-nerd
+sudo pacman -S --needed neovim git curl unzip ripgrep fd make gcc tree-sitter-cli nodejs npm imagemagick ttf-iosevka-nerd
 
 NVIM_VERSION="$(nvim --version | head -1 | grep -oE '[0-9]+\.[0-9]+' | head -1)"
 if [ "$(printf '%s\n' 0.12 "$NVIM_VERSION" | sort -V | head -1)" != "0.12" ]; then
